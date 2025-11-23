@@ -1,28 +1,30 @@
 ﻿#include "CourseScheduling.h"
 #include <iostream>
+using namespace std;
 
-void CourseScheduling::addCourse(const std::string& courseName) {
+void CourseScheduling::addCourse(const string& courseName) 
+{
     if (!courseExists(courseName)) {
         courses.push_back(courseName);
-        std::cout << "Course \"" << courseName << "\" added successfully.\n";
+        cout << "Course \"" << courseName << "\" added successfully.\n";
     }
     else {
-        std::cout << "Course \"" << courseName << "\" already exists.\n";
+      cout << "Course \"" << courseName << "\" already exists.\n";
     }
 }
 
 void CourseScheduling::displayCourses() const {
-    std::cout << "Available Courses:\n";
+    cout << "Available Courses:\n";
     if (courses.empty()) {
-        std::cout << "No courses added yet.\n";
+        cout << "No courses added yet.\n";
         return;
     }
     for (const auto& course : courses) {
-        std::cout << "- " << course << "\n";
+        cout << "- " << course << "\n";
     }
 }
 
-bool CourseScheduling::courseExists(const std::string& courseName) const {
+bool CourseScheduling::courseExists(const string& courseName) const {
     for (const auto& course : courses) {
         if (course == courseName)
             return true;
@@ -30,6 +32,7 @@ bool CourseScheduling::courseExists(const std::string& courseName) const {
     return false;
 }
 
-std::vector<std::string> CourseScheduling::getAllCourses() const {   // 👈 NEW
-    return courses;
+vector<std::string> CourseScheduling::getAllCourses() const 
+{   
+    return courses; 
 }

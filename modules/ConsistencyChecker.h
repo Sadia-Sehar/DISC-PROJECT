@@ -1,14 +1,16 @@
 #ifndef CONSISTENCYCHECKER_H
 #define CONSISTENCYCHECKER_H
-
+#include<iostream>
 #include <vector>
 #include <string>
+using namespace std;
 
-class ConsistencyChecker {
+class ConsistencyChecker 
+{
 public:
-    // Example: check if prerequisites exist in course list
-    bool checkPrerequisites(const std::vector<std::string>& courses,
-        const std::vector<std::pair<std::string, std::string>>& prerequisites);
+    
+    bool checkPrerequisites(const vector<string>& courses,
+        const vector<pair<string, string>>& prerequisites);
 };
 
 #endif

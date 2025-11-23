@@ -3,7 +3,8 @@
 
 #include <vector>
 
-class Induction {
+class Induction 
+{
 public:
     // Sum of first n numbers (example of simple induction)
     int sumFirstN(int n);

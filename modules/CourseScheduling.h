@@ -1,18 +1,21 @@
 ﻿#ifndef COURSESCHEDULING_H
 #define COURSESCHEDULING_H
-
+#include<iostream>
 #include <vector>
 #include <string>
+using namespace std;
 
-class CourseScheduling {
+
+class CourseScheduling 
+{
 public:
-    void addCourse(const std::string& courseName);
+    void addCourse(const string& courseName);
     void displayCourses() const;
-    bool courseExists(const std::string& courseName) const;
-    std::vector<std::string> getAllCourses() const;   // 👈 NEW FUNCTION
+    bool courseExists(const string& courseName) const;
+    vector<string> getAllCourses() const;   
 
 private:
-    std::vector<std::string> courses;
+    vector<string> courses;
 };
 
 #endif

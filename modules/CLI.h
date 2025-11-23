@@ -1,5 +1,6 @@
 #ifndef CLI_H
 #define CLI_H
+using namespace std;
 
 #include "CourseScheduling.h"
 #include "Induction.h"
@@ -18,7 +19,7 @@ private:
     CourseScheduling courseModule;
     Induction inductionModule;
     ConsistencyChecker checkerModule;
-    std::vector<std::pair<std::string, std::string>> prerequisites; // pair: course -> prerequisite
+    vector<pair<string, string>> prerequisites; // pair: course -> prerequisite
 
     
 };
