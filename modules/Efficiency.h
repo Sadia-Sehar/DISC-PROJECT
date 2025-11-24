@@ -1,15 +1,25 @@
-#pragma once
+#ifndef EFFICIENCY_H
+#define EFFICIENCY_H
+
 #include <iostream>
+#include <vector>
+#include <set>
 using namespace std;
-class Efficiency
+
+class Efficiency 
 {
 private:
-    int matrix[20][20];
-    int n;
+    int n;                                         
+    vector<vector<int>> matrix;                    
+    set<int> elements;                             
 
 public:
-    Efficiency(int nodes = 5);
-    void addRelation(int a, int b);
-    void computeTransitiveClosure();
-    void printMatrix();
+    Efficiency(int nodes = 0);
+    void addRelation(int a, int b);                
+    void rebuildMatrix();                          
+    void computeTransitiveClosure();               
+    bool isTransitive() const;                     
+    void printMatrix() const;                      
 };
+
+#endif

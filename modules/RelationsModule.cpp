@@ -1,36 +1,29 @@
 #include "RelationsModule.h"
+using namespace std;
 
-RelationsModule::RelationsModule()
+RelationsModule::RelationsModule() 
 {
+    // empty constructor
 }
 
-void RelationsModule::addPair(const string& a, const string& b)
-{
-    Pair p;
-    p.a = a;
-    p.b = b;
+void RelationsModule::addPair(const string& a, const string& b) {
+    Pair p = { a, b };
     relation.push_back(p);
 }
 
-void RelationsModule::setRelation(const vector<Pair>& R)
-{
+void RelationsModule::setRelation(const vector<Pair>& R) {
     relation = R;
 }
 
-vector<Pair> RelationsModule::getRelation()
-{
+vector<RelationsModule::Pair> RelationsModule::getRelation() const {
     return relation;
 }
 
-bool RelationsModule::isReflexive(const vector<string>& elements)
-{
-    for (int i = 0; i < elements.size(); i++)
-    {
+bool RelationsModule::isReflexive(const vector<string>& elements) const {
+    for (const auto& e : elements) {
         bool found = false;
-        for (int j = 0; j < relation.size(); j++)
-        {
-            if (relation[j].a == elements[i] && relation[j].b == elements[i])
-            {
+        for (const auto& p : relation) {
+            if (p.a == e && p.b == e) {
                 found = true;
                 break;
             }
@@ -40,102 +33,86 @@ bool RelationsModule::isReflexive(const vector<string>& elements)
     return true;
 }
 
-bool RelationsModule::isSymmetric()
-{
-    for (int i = 0; i < relation.size(); i++)
-    {
-        string a = relation[i].a;
-        string b = relation[i].b;
-
+bool RelationsModule::isSymmetric() const {
+    for (const auto& p : relation) {
         bool found = false;
-        for (int j = 0; j < relation.size(); j++)
-        {
-            if (relation[j].a == b && relation[j].b == a)
-            {
+        for (const auto& q : relation) {
+            if (p.a == q.b && p.b == q.a) {
                 found = true;
                 break;
             }
         }
-
         if (!found) return false;
     }
-
     return true;
 }
 
-bool RelationsModule::isTransitive()
+bool RelationsModule::isTransitive() const
 {
-    for (int i = 0; i < relation.size(); i++)
+    bool anyCheckNeeded = false; 
+
+    for (const auto& p1 : relation)
     {
-        for (int j = 0; j < relation.size(); j++)
+        for (const auto& p2 : relation)
         {
-            if (relation[i].b == relation[j].a)
+            if (p1.b == p2.a)  
             {
-                string a = relation[i].a;
-                string c = relation[j].b;
+                anyCheckNeeded = true; 
 
-                bool found = false;
-
-                for (int k = 0; k < relation.size(); k++)
+                bool existsAC = false;
+                for (const auto& p3 : relation)
                 {
-                    if (relation[k].a == a && relation[k].b == c)
+                    if (p3.a == p1.a && p3.b == p2.b)  
                     {
-                        found = true;
+                        existsAC = true;
                         break;
                     }
                 }
-
-                if (!found) return false;
+                if (!existsAC) return false; 
             }
         }
     }
+    
+    if (!anyCheckNeeded)
+        cout << "NOTE: No (a,b) and (b,c) found -> vacuously transitive\n";
+
     return true;
 }
 
-bool RelationsModule::isAntisymmetric()
+
+bool RelationsModule::isAntisymmetric() const 
 {
-    for (int i = 0; i < relation.size(); i++)
-    {
-        for (int j = 0; j < relation.size(); j++)
-        {
-            if (relation[i].a == relation[j].b &&
-                relation[i].b == relation[j].a &&
-                relation[i].a != relation[j].a)
-            {
+    for (const auto& p1 : relation) {
+        for (const auto& p2 : relation) {
+            if (p1.a == p2.b && p1.b == p2.a && p1.a != p1.b)
                 return false;
-            }
         }
     }
     return true;
 }
 
-bool RelationsModule::isEquivalence(const vector<string>& elements)
+bool RelationsModule::isEquivalence(const vector<string>& elements) const 
 {
     return isReflexive(elements) && isSymmetric() && isTransitive();
 }
 
-bool RelationsModule::isPartialOrder(const vector<string>& elements)
+bool RelationsModule::isPartialOrder(const vector<string>& elements) const 
 {
     return isReflexive(elements) && isAntisymmetric() && isTransitive();
 }
 
-vector<Pair> RelationsModule::compose(const vector<Pair>& R1, const vector<Pair>& R2)
+vector<RelationsModule::Pair> RelationsModule::compose(
+    const vector<Pair>& R1, const vector<Pair>& R2) const 
 {
     vector<Pair> result;
-
-    for (int i = 0; i < R1.size(); i++)
-    {
-        for (int j = 0; j < R2.size(); j++)
-        {
-            if (R1[i].b == R2[j].a)
-            {
-                Pair p;
-                p.a = R1[i].a;
-                p.b = R2[j].b;
-                result.push_back(p);
+    for (const auto& p1 : R1) {
+        for (const auto& p2 : R2) {
+            if (p1.b == p2.a) {
+                result.push_back({ p1.a, p2.b });
             }
         }
     }
-
+    if (result.empty())
+        cout << "No valid composition found.\n";
     return result;
 }

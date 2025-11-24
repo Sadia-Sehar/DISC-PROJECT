@@ -50,5 +50,14 @@ void FunctionsModule::checkInjective()
 }
 void FunctionsModule::printMapping()
 {
-    cout << "Mappings stored." << endl;
+    if (studentToCourse.getSize() == 0) {
+        cout << "No mappings stored.\n";
+        return;
+    }
+
+    cout << "Mappings stored:\n";
+    for (int i = 0; i < studentToCourse.getSize(); i++)
+    {
+        cout << studentToCourse.keys[i] << " -> " << studentToCourse.values[i] << "\n";
+    }
 }

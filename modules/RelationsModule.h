@@ -1,38 +1,38 @@
-#ifndef RELATIONS_MODULE_H
-#define RELATIONS_MODULE_H
-
-#include <string>
+#ifndef RELATIONSMODULE_H
+#define RELATIONSMODULE_H
+#include<iostream>
 #include <vector>
+#include <string>
 
 using namespace std;
 
-struct Pair
-{
-    string a;
-    string b;
-};
+class RelationsModule {
+public:
+    
+    struct Pair {
+        string a;
+        string b;
+    };
 
-class RelationsModule
-{
 private:
     vector<Pair> relation;
 
 public:
     RelationsModule();
-
     void addPair(const string& a, const string& b);
     void setRelation(const vector<Pair>& R);
-    vector<Pair> getRelation();
+    vector<Pair> getRelation() const;
 
-    bool isReflexive(const vector<string>& elements);
-    bool isSymmetric();
-    bool isTransitive();
-    bool isAntisymmetric();
+    
+    bool isReflexive(const vector<string>& elements) const;
+    bool isSymmetric() const;
+    bool isTransitive() const;
+    bool isAntisymmetric() const;
+    bool isEquivalence(const vector<string>& elements) const;
+    bool isPartialOrder(const vector<string>& elements) const;
 
-    bool isEquivalence(const vector<string>& elements);
-    bool isPartialOrder(const vector<string>& elements);
-
-    vector<Pair> compose(const vector<Pair>& R1, const vector<Pair>& R2);
+    // Composition
+    vector<Pair> compose(const vector<Pair>& R1, const vector<Pair>& R2) const;
 };
 
 #endif

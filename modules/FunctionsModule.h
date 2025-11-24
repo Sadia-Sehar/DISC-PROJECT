@@ -5,10 +5,11 @@ using namespace std;
 class SimpleMap
 {
 private:
+    
+public:
     string keys[50];
     string values[50];
     int size;
-public:
     SimpleMap();
     bool insert(string k, string v);
     string getValue(string k);

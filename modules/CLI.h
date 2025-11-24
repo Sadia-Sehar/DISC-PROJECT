@@ -1,27 +1,56 @@
 #ifndef CLI_H
 #define CLI_H
+
+#include <vector>
+#include <string>
+#include "CourseScheduling.h"
+#include "ConsistencyChecker.h"
+#include "Induction.h"
+#include "FunctionsModule.h"
+#include "SetsModule.h"
+#include "RelationsModule.h"
+#include "LogicInference.h"
+#include "Efficiency.h"
+#include "ProofVerification.h"
+#include "UnitTesting.h"
+
 using namespace std;
 
-#include "CourseScheduling.h"
-#include "Induction.h"
-#include "ConsistencyChecker.h"
-#include <string>
-#include <vector>
-#include <utility>
-
-class CLI {
-public:
-    void start(); // main menu
-    void menuCourses();
-    void menuInduction();
-    void menuCheckConsistency();
+class CLI 
+{
 private:
     CourseScheduling courseModule;
-    Induction inductionModule;
     ConsistencyChecker checkerModule;
-    vector<pair<string, string>> prerequisites; // pair: course -> prerequisite
+    Induction inductionModule;
+    FunctionsModule functionsModule;
+    SetModule setsModule;
+    RelationsModule relationsModule;
+    LogicEngine logicEngine;
+    Efficiency efficiencyModule = Efficiency(10); 
+    ProofVerification proofModule;
+    UnitTesting unitTester;
 
-    
+    vector<pair<string, string>> prerequisites; 
+
+public:
+    CLI() = default;
+    void start();
+
+private:
+    void menuCourseScheduling();
+    void menuInduction();
+    void menuFunctionsModule();
+    void menuSetsModule();
+    void menuRelationsModule();
+    void menuLogicInference();
+    void menuEfficiencyModule();
+    void menuProofVerification();
+    void menuCheckConsistency();
+    void menuUnitTesting();
+
+    // Helper for input
+    string inputString(const string& prompt);
+    int inputInt(const string& prompt);
 };
 
 #endif
